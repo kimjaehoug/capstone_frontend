@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+/* [AIMMO](https://www.aimmo.ai) 홈 인라인 스타일 참고 — Silka → Inter */
+@theme {
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-aimmo-purple: #7f2eff;
+  --color-aimmo-purple-hover: #6b26d9;
+  --color-aimmo-blue: #005cbb;
+  --color-aimmo-ink: #1a1a1a;
+  --color-aimmo-muted: #757575;
+  --color-aimmo-surface: #fafafa;
+  --color-aimmo-hero-desc: #999999;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer utilities {
+  /* 보라 포인트 + 하단을 #fafafa 섹션으로 연결 (한 덩어리로 합쳐 덮어쓰기 방지) */
+  .bg-aimmo-hero {
+    background:
+      linear-gradient(to bottom, transparent 0%, transparent 78%, rgba(250, 250, 250, 0.06) 90%, #fafafa 100%),
+      radial-gradient(ellipse 100% 70% at 50% -25%, rgba(127, 46, 255, 0.18), transparent 50%),
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(127, 46, 255, 0.08), transparent 45%),
+      #000;
+  }
+
+  .bg-aimmo-hero-subtle {
+    background-color: #000;
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      rgba(127, 46, 255, 0.1),
+      transparent 48%
+    );
+  }
+}
