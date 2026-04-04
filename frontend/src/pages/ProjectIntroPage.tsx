@@ -25,7 +25,6 @@ export function ProjectIntroPage() {
     const el = videoRef.current
     if (!el || !Number.isFinite(el.duration) || el.duration <= 0) return
     const remaining = el.duration - el.currentTime
-    // 루프 직전 짧게 어둡게 만들어 점프가 덜 느껴지게 함
     setFadeForLoop(remaining < 0.18)
   }, [])
 
@@ -33,7 +32,6 @@ export function ProjectIntroPage() {
     const el = videoRef.current
     if (!el) return
 
-    // requestVideoFrameCallback이 있으면(대부분 크롬/엣지) 60fps 수준으로 타이밍을 더 자연스럽게 잡음
     const anyVideo = el as HTMLVideoElement & {
       requestVideoFrameCallback?: (cb: () => void) => number
       cancelVideoFrameCallback?: (handle: number) => void
@@ -56,7 +54,7 @@ export function ProjectIntroPage() {
 
   return (
     <div className="min-h-dvh bg-black font-sans text-[#1a1a1a]">
-      {/* aim-home-label: 60px/60px line-height, upper 300 / lower 500; CTA aim-home-button-type-01: 흰 배경·검정 글자·56px radius */}
+      {/* 1. Hero 섹션 */}
       <section className="relative overflow-hidden bg-black">
         <div className="pointer-events-none absolute inset-0 z-0">
           <video
@@ -80,11 +78,11 @@ export function ProjectIntroPage() {
               fadeForLoop ? 'opacity-75' : 'opacity-45',
             ].join(' ')}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/20 to-black/70" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/80" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent via-transparent to-[#fafafa]" />
         </div>
 
-        <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-[1240px] flex-col items-center justify-center px-4 py-16 text-center sm:px-[6%] md:px-[8.3333333333%] md:py-20 lg:py-24">
+        <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-[1240px] flex-col items-center justify-center px-4 py-24 text-center sm:px-[6%] md:px-[8.3333333333%] md:py-32">
           <p className="rounded-full border border-white/20 bg-black/30 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white/95 backdrop-blur-sm md:text-sm">
             {PROJECT.tagline}
           </p>
@@ -93,12 +91,12 @@ export function ProjectIntroPage() {
             <span className="text-[clamp(1.875rem,5.5vw,3.75rem)] font-light leading-none tracking-tight">
               {PROJECT.heroUpper}
             </span>
-            <span className="text-[clamp(1.875rem,5.5vw,3.75rem)] font-medium leading-none tracking-tight">
+            <span className="text-[clamp(1.875rem,5.5vw,3.75rem)] font-[550] leading-none tracking-tight">
               {PROJECT.heroLower}
             </span>
           </h1>
 
-          <p className="mt-10 max-w-3xl text-pretty text-lg font-normal leading-snug text-white/95 md:text-2xl md:leading-snug">
+          <p className="mt-8 max-w-2xl text-balance text-lg font-light leading-relaxed text-gray-300 sm:text-xl">
             {PROJECT.title}
           </p>
 
@@ -123,28 +121,28 @@ export function ProjectIntroPage() {
         </div>
       </section>
 
-      <section className="bg-[#fafafa] pb-24 pt-12 md:pb-32 md:pt-16">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-[6%] md:px-[8.3333333333%]">
-          <header className="mx-auto mb-16 max-w-2xl text-center md:mb-24">
-            <h2 className="font-display text-3xl font-medium tracking-tight text-[#1a1a1a] md:text-4xl md:leading-tight">
+      <section className="bg-[#fafafa] py-16 md:py-24">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-[6%] lg:px-[4%] xl:px-[5%]">
+          <header className="mx-auto mb-24 max-w-5xl text-center md:mb-32">
+            <h2 className="font-display text-3xl font-[550] tracking-tight text-[#1a1a1a] md:text-4xl md:leading-tight">
               파이프라인 개요
             </h2>
-            <p className="mt-4 text-base font-light leading-relaxed text-[#757575] md:text-lg">
+            <p className="mt-4 text-base font-medium leading-relaxed text-[#757575] md:text-lg">
               수집·정제·정의에 이어 보완까지 이어지는 흐름 속에서, 희소 구간을 정밀하게 다루는 단계를
               정리했습니다.
             </p>
           </header>
 
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {PROJECT.pipelineSteps.map((s) => (
+            {PROJECT.pipelineSteps.map((s, idx) => (
               <li
                 key={s.title}
-                className="flex min-h-full flex-col rounded-[20px] border border-[#eeeeee] bg-white p-7 shadow-[0_2px_12px_rgba(0,0,0,0.05)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] md:p-8"
+                className="group flex min-h-full flex-col rounded-[20px] border border-[#eeeeee] bg-white p-7 shadow-[0_2px_12px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#7f2eff]/30 hover:shadow-[0_12px_32px_rgba(127,46,255,0.08)] md:p-8"
               >
                 <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7f2eff]">
-                  Step
+                  Step 0{idx + 1}
                 </span>
-                <p className="font-display mt-3 text-lg font-medium leading-snug text-[#1a1a1a] md:text-xl">
+                <p className="font-display mt-3 text-lg font-[550] leading-snug text-[#1a1a1a] transition-colors duration-300 group-hover:text-[#7f2eff] md:text-xl">
                   {s.title}
                 </p>
                 <p className="mt-3 flex-1 text-sm font-light leading-relaxed text-[#545454] md:text-[15px] md:leading-6">
@@ -156,34 +154,48 @@ export function ProjectIntroPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 md:py-28">
-        <div className="mx-auto max-w-[800px] px-4 sm:px-8 md:px-10">
-          <h2 className="font-display text-center text-3xl font-medium tracking-tight text-[#1a1a1a] md:text-4xl">
-            배경
-          </h2>
-          <div className="mt-10 space-y-5 text-base font-light leading-[1.8] text-[#424242] md:text-[17px]">
-            {PROJECT.background.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
+      <section className="bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-[800px] px-4 sm:px-8 md:px-10 lg:max-w-[1240px]">
+
+          <div className="mb-32 md:mb-48">
+            <h2 className="font-display text-center text-3xl font-[550] tracking-tight text-[#1a1a1a] md:text-4xl">
+              배경
+            </h2>
+            <div className="mt-10 space-y-5 text-center text-base font-light leading-[1.8] text-[#424242] md:text-[17px]">
+              {PROJECT.background.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
           </div>
 
-          <h2 className="font-display mt-20 text-center text-3xl font-medium tracking-tight text-[#1a1a1a] md:mt-28 md:text-4xl">
-            접근 방향
-          </h2>
-          <ul className="mt-10 list-inside list-disc space-y-4 text-base font-light leading-[1.8] text-[#424242] marker:text-[#7f2eff] md:text-[17px]">
-            {PROJECT.approach.map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
-          </ul>
+          <div className="mb-16 md:mb-24">
+            <h2 className="font-display text-center text-3xl font-[550] tracking-tight text-[#1a1a1a] md:text-4xl">
+              접근 방향
+            </h2>
+            
+            <div className="mx-auto mt-12 max-w-[1050px] space-y-10 px-6 sm:px-12 md:px-20">
+              {PROJECT.approach.map((item, i) => (
+                <div key={i} className="group flex items-start gap-x-5 md:gap-x-8">
+                  <span className="font-display shrink-0 mt-1 text-lg font-bold text-gray-300 transition-colors group-hover:text-[#7f2eff] md:text-xl">
+                    0{i + 1}
+                  </span>
+                  <p className="flex-1 text-left text-base font-light leading-[1.8] text-[#424242] md:text-lg">
+                    {item}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
 
-          <div className="mt-20 rounded-[20px] border border-[#e8d9ff] bg-[#faf8ff] p-8 md:mt-24 md:p-10">
-            <h2 className="font-display text-xl font-medium text-[#1a1a1a] md:text-2xl">
+          <div className="rounded-[20px] border border-[#e8d9ff] bg-[#faf8ff] p-8 transition-all duration-300 hover:border-[#7f2eff]/40 hover:shadow-[0_8px_24px_rgba(127,46,255,0.06)] md:p-10">
+            <h2 className="font-display text-xl font-[550] text-[#1a1a1a] md:text-2xl">
               워크벤치 범위
             </h2>
             <p className="mt-4 text-base font-light leading-relaxed text-[#545454] md:text-[17px]">
               {PROJECT.workbenchNote}
             </p>
           </div>
+
         </div>
       </section>
 
