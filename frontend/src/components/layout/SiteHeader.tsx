@@ -53,7 +53,7 @@ export function SiteHeader() {
       className={headerClass}
       role="banner"
     >
-      <div className="mx-auto flex h-full w-full max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-[6%] md:px-[8.3333333333%]">
+      <div className="mx-auto flex h-full w-full max-w-[1700px] items-center justify-between gap-4 px-4 sm:px-[6%] md:px-[8.3333333333%]">
         <NavLink
           to="/"
           className={`flex min-w-0 items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-2 ${linkBaseFocus}`}
@@ -101,7 +101,7 @@ export function SiteHeader() {
           </span>
         </NavLink>
 
-        <nav className="flex shrink-0 items-center gap-2" aria-label="주요 메뉴">
+        <nav className="flex shrink-0 items-center gap-3" aria-label="주요 메뉴">
           <NavLink
             to="/"
             end
