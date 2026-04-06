@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import React, { useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { MOCK_FALLBACK_DOMAIN_LABELS } from '../../data/externalDiscoveryMock'
 import type { PipelineStepBackContext } from '../../types/pipelineNavigation'
@@ -17,7 +17,7 @@ const PIPELINE_STEPS = [
 
 type StepHeaderProps = {
   title?: string
-  description?: string
+  description?: React.ReactNode
   /** 0: 데이터 입력 … 6: 결과 검증 */
   activeStepIndex?: number
   /** 이전(완료) 단계 pill 클릭 시 해당 화면으로 이동 */

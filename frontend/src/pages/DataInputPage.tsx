@@ -7,7 +7,6 @@ import { TaskConfigCard } from '../components/data-input/TaskConfigCard'
 import { StepHeader } from '../components/domain-recommendation/StepHeader'
 import { SiteFooter } from '../components/layout/SiteFooter'
 import { getDemoCsvFile, getMockPrepareState, MOCK_PROTOTYPE_DESCRIPTION } from '../data/mockPrototype'
-import { PROJECT } from '../content/project'
 import type { DatasetPrepareLocationState } from '../types/prepare'
 import type { ParsedDatasetMeta, TaskType } from '../types/dataInput'
 import { parseCsvFile } from '../utils/parseCsvPreview'
@@ -106,35 +105,30 @@ export function DataInputPage() {
 
   return (
     <div className="min-h-dvh bg-[#fafafa] font-sans text-[#1a1a1a]">
-      <StepHeader
-        activeStepIndex={0}
-        title="데이터 입력"
-        description="CSV 업로드와 타깃·태스크 정의를 진행하고, 준비가 되면 다음 단계로 넘어갑니다."
-      />
-      <header className="relative overflow-hidden bg-slate-50 pb-8">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-white via-slate-50 to-slate-100" />
-          <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-[#fafafa]" />
-        </div>
-        <div className="relative mx-auto max-w-[1240px] px-4 py-14 text-center sm:px-[6%] md:px-[8.3333333333%] md:py-20">
-          <p className="inline-flex rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] text-slate-700 md:text-sm">
-            {PROJECT.tagline}
-          </p>
-          <h1 className="font-display mt-6 text-[clamp(1.75rem,4vw,2.75rem)] font-semibold leading-none tracking-tight text-slate-900">
-            데이터 입력
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl text-base font-normal leading-6 text-slate-700 md:text-xl md:leading-6">
-            CSV 업로드와 타깃·태스크 정의를 완료한 뒤 다음 화면에서 결측·불균형을 점검합니다.{' '}
-            <Link
-              to="/"
-              className="font-medium text-slate-900 underline decoration-slate-400 underline-offset-[3px] hover:decoration-slate-700"
-            >
-              프로젝트 소개
-            </Link>
-            에서 전체 맥락을 확인할 수 있습니다.
-          </p>
-        </div>
-      </header>
+  <StepHeader
+    activeStepIndex={0}
+    title="데이터 입력"
+    description={
+      <span className="block" w-full max-w-none>
+        <span className="inline md:whitespace-nowrap">
+          CSV 업로드와 타깃·태스크 정의를 진행하고, 다음 화면에서 결측·불균형을 점검합니다. {" "}
+        <Link
+          to="/"
+          className="group inline-flex items-center gap-0.5 font-medium text-[#7f2eff] hover:text-[#6a21d9] transition-colors"
+        >
+          프로젝트 소개
+          <svg 
+            className="size-3.5 translate-y-[0.5px] transition-transform group-hover:translate-x-0.5" 
+            fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </Link>
+        {" "}에서 전체 맥락을 확인할 수 있습니다.
+        </span>
+      </span>
+    }
+  />
 
       <main className="relative z-10 mt-0 px-4 pb-20 sm:px-6 md:px-8">
         <div
